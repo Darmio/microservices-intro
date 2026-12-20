@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespace.yml
+  - secrets.yml
+  - configmaps.yml
+  - songs-pv.yml
+  - resources-db.yml
+  - songs-db.yml
+  - resources-service.yml
+  - songs-service.yml
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+configMapGenerator:
+  - name: resources-db-init
+    namespace: k8s-program
+    files:
+      - init.sql=resources-init.sql
+  - name: songs-db-init
+    namespace: k8s-program
+    files:
+      - init.sql=songs-init.sql
