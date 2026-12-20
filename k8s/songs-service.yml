@@ -12,6 +12,18 @@ spec:
       targetPort: 8081
       nodePort: 30081
 ---
+# Sub-task 4: Deployment history & rollback
+# View deployment history:
+#   kubectl rollout history deployment/songs-ms -n k8s-program
+#
+# Roll back to previous version (without changing manifest files):
+#   kubectl rollout undo deployment/songs-ms -n k8s-program
+#
+# Roll back to a specific revision:
+#   kubectl rollout undo deployment/songs-ms -n k8s-program --to-revision=1
+#
+# Verify rollback - check which image is running after undo:
+#   kubectl describe deployment songs-ms -n k8s-program | grep Image
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -19,6 +31,11 @@ metadata:
   namespace: k8s-program
 spec:
   replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: songs-ms
@@ -29,10 +46,28 @@ spec:
     spec:
       containers:
         - name: songs-ms
-          image: songs-image:latest
-          imagePullPolicy: Never
+          image: kushniruk/songs-image:2.0
+          imagePullPolicy: Always
           ports:
             - containerPort: 8081
+          startupProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8081
+            failureThreshold: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8081
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8081
+            periodSeconds: 5
+            failureThreshold: 3
           envFrom:
             - configMapRef:
                 name: songs-ms-config
