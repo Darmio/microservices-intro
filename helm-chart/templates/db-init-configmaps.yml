@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: resources-db-init
+  namespace: {{ .Values.namespace }}
+data:
+  init.sql: |
+    CREATE TABLE IF NOT EXISTS resources (
+        id   SERIAL PRIMARY KEY,
+        blob BYTEA
+    );
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: songs-db-init
+  namespace: {{ .Values.namespace }}
+data:
+  init.sql: |
+    CREATE TABLE IF NOT EXISTS songs (
+        id          SERIAL PRIMARY KEY,
+        name        VARCHAR(255),
+        artist      VARCHAR(255),
+        album       VARCHAR(255),
+        length      VARCHAR(50),
+        resource_id INTEGER NOT NULL UNIQUE,
+        year        VARCHAR(10)
+    );
