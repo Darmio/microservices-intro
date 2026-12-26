@@ -5,5 +5,4 @@ templates/ingress.yaml
 templates/httproute.yaml
 templates/hpa.yaml
 templates/NOTES.txt
-templates/_helpers.tpl
 templates/tests/

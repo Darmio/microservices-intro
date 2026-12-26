@@ -51,8 +51,8 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{/*
 Custom labels
 */}}
-{{- define "helm-chart.customLabels" -}}
-current-date: {{ now | htmlDate | quote }}
+{{- define "microservices-intro.customLabels" -}}
+current-date: {{ now | date "2006-01-02" | quote }}
 version: {{ .Chart.AppVersion | quote }}
 {{- end }}
 
