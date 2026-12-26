@@ -7,8 +7,6 @@ Expand the name of the chart.
 
 {{/*
 Create a default fully qualified app name.
-We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
-If release name contains chart name it will be used as a full name.
 */}}
 {{- define "helm-chart.fullname" -}}
 {{- if .Values.fullnameOverride }}
@@ -48,6 +46,14 @@ Selector labels
 {{- define "helm-chart.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "helm-chart.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
+{{- end }}
+
+{{/*
+Custom labels
+*/}}
+{{- define "helm-chart.customLabels" -}}
+current-date: {{ now | htmlDate | quote }}
+version: {{ .Chart.AppVersion | quote }}
 {{- end }}
 
 {{/*

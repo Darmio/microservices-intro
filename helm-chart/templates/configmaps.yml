@@ -3,6 +3,8 @@ kind: ConfigMap
 metadata:
   name: resources-ms-config
   namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "helm-chart.customLabels" . | nindent 4 }}
 data:
   SERVER_PORT: "8080"
   RESOURCES_DB_URL: "resources-db"
@@ -15,6 +17,8 @@ kind: ConfigMap
 metadata:
   name: songs-ms-config
   namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "helm-chart.customLabels" . | nindent 4 }}
 data:
   SERVER_PORT: "8081"
   SONGS_DB_URL: "songs-db"
