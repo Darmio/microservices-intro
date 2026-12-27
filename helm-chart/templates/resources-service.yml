@@ -41,7 +41,7 @@ spec:
             httpGet:
               path: /actuator/health
               port: 8080
-            failureThreshold: 40
+            failureThreshold: 60
             periodSeconds: 10
           livenessProbe:
             httpGet:
