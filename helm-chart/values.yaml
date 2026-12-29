@@ -1,0 +1,4 @@
+replicaCount: 2
+namespace: k8s-program
+resourcesNodePort: 30080
+songsNodePort: 30081

@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: resources-ms-config
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "microservices-intro.customLabels" . | nindent 4 }}
+data:
+  SERVER_PORT: "8080"
+  RESOURCES_DB_URL: "resources-db"
+  RESOURCES_DB_PORT: "5432"
+  SONGS_MS_URL: "songs-ms"
+  SONGS_MS_PORT: "8081"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: songs-ms-config
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "microservices-intro.customLabels" . | nindent 4 }}
+data:
+  SERVER_PORT: "8081"
+  SONGS_DB_URL: "songs-db"
+  SONGS_DB_PORT: "5432"
